@@ -3,15 +3,17 @@
 API REST para gerenciamento de confeitaria com autenticação JWT, controle de acesso por roles (USER/ADMIN), CRUD de doces e usuários, dashboards e relatórios.
 
 ## Sumário
+
 - [Destaques](#destaques)
 - [Stack](#stack)
 - [Como rodar](#como-rodar)
 - [Login padrão](#login-padrão)
 - [Rotas principais](#rotas-principais)
 - [Exemplos](#exemplos)
-- [Documentação completa](#documentação-completa)
+- [Observações](#observações)
 
 ## Destaques
+
 - Autenticação JWT com Spring Security
 - Controle de acesso por roles
 - CRUD de doces com filtros e estatísticas
@@ -19,6 +21,7 @@ API REST para gerenciamento de confeitaria com autenticação JWT, controle de a
 - H2 em memória para desenvolvimento
 
 ## Stack
+
 - Java 17
 - Spring Boot 3
 - Spring Security + JWT
@@ -27,16 +30,20 @@ API REST para gerenciamento de confeitaria com autenticação JWT, controle de a
 - Maven
 
 ## Como rodar
+
 ```bash
 ./mvnw spring-boot:run
 ```
 
 ## Login padrão
+
 - **admin / admin123**
 - **user / user123**
 
 ## Rotas principais
+
 ### Públicas
+
 - `GET /api/public/health`
 - `GET /api/doces`
 - `GET /api/doces/{id}`
@@ -44,17 +51,20 @@ API REST para gerenciamento de confeitaria com autenticação JWT, controle de a
 - `GET /api/doces/price-range?min=&max=`
 
 ### Autenticação
+
 - `POST /api/auth/login`
 - `POST /api/auth/register`
 - `POST /api/auth/refresh`
 - `GET /api/auth/me`
 
 ### Usuário (Bearer Token)
+
 - `GET /api/user/profile`
 - `PUT /api/user/profile`
 - `PUT /api/user/change-password`
 
 ### Admin (Bearer Token)
+
 - `GET /api/admin/dashboard`
 - `GET /api/admin/users`
 - `POST /api/admin/doces`
@@ -62,7 +72,9 @@ API REST para gerenciamento de confeitaria com autenticação JWT, controle de a
 - `DELETE /api/admin/doces/{id}`
 
 ## Exemplos
+
 ### Login
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -74,15 +86,12 @@ Content-Type: application/json
 ```
 
 ### Usar token
+
 ```
 Authorization: Bearer <token>
 ```
 
-## Documentação completa
-- `API_DOCUMENTATION.md`
-- `DOCES_API_DOCUMENTATION.md`
-- `MANUAL_COMPLETO_APLICACAO.md`
-- `MANUAL_SEGURANCA.md`
+## Observações
 
----
-Se quiser ver mais detalhes ou exemplos completos de requests, abra os arquivos de documentação.
+- Banco em memória (H2): os dados são recriados a cada execução.
+- As imagens padrão dos doces são definidas no `DataInitializer`.
